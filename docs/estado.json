@@ -7,8 +7,8 @@
       "nome": "Fundação",
       "wave": 1,
       "pasta": "docs/features/F01-fundacao",
-      "status": "pendente",
-      "relatorio": null
+      "status": "concluida",
+      "relatorio": "docs/features/F01-fundacao/avaliacoes/003-2026-12-03.md"
     },
     {
       "id": "F02",
