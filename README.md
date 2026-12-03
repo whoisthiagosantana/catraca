@@ -42,6 +42,21 @@ Participantes também podem criar conta em `/cadastro`. Organizadores só existe
 
 `pk_catraca_local_7f3a9c2e`, enviada no cabeçalho `X-Api-Key`.
 
+## Cartões do gateway simulado
+
+O número tem 16 dígitos e o final define a resposta, entregue depois da compra (que nasce pendente).
+O número não é gravado.
+
+| Final | Resultado | Prazo |
+|---|---|---|
+| `0001` | aprovado | 2 a 5 s |
+| `0002` | recusado | 2 a 5 s |
+| `0003` | aprovado | 30 a 40 s |
+| `0004` | recusado | 30 a 40 s |
+| outro | recusado | 2 a 5 s |
+
+Exemplo: `4000000000000001`.
+
 ## Cópia isolada (outra worktree)
 
 Defina `COMPOSE_PROJECT_NAME`, `WEB_PORT`, `API_PORT` e `GATES_PROJECT` para rodar sem colidir:
