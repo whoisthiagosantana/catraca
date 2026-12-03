@@ -6,6 +6,7 @@ import { sendMessage, sendNotFound } from './respond.ts';
 import { accountRouter } from './routes/account.ts';
 import { homeRouter } from './routes/home.ts';
 import { organizerRouter } from './routes/organizer.ts';
+import { ticketsRouter } from './routes/tickets.ts';
 
 const handleError: ErrorRequestHandler = (error, _req, res, next) => {
   if (res.headersSent) return next(error);
@@ -25,6 +26,7 @@ export function createWebApp(): Express {
   app.use(loadUser);
   app.use(homeRouter());
   app.use(accountRouter());
+  app.use(ticketsRouter());
   app.use('/organizador', organizerRouter());
   app.use((_req, res) => sendNotFound(res));
   app.use(handleError);
