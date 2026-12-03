@@ -42,6 +42,25 @@ Participantes também podem criar conta em `/cadastro`. Organizadores só existe
 
 `pk_catraca_local_7f3a9c2e`, enviada no cabeçalho `X-Api-Key`.
 
+## API de parceiros
+
+| Rota | Sucesso | Erros |
+|---|---|---|
+| `GET /api/partner/events` | `200` com `[{id,name,startsAt,priceCents,availableSeats}]` | |
+| `POST /api/partner/events/{eventId}/purchases` com `{buyerEmail,cardNumber}` | `202 {ticketId,code,status}` | `422 invalid_request`, `404 event_not_available`, `409 sold_out` |
+| `GET /api/partner/tickets/{ticketId}` | `200 {ticketId,code,eventId,status,checkedIn}` | `404 ticket_not_found` |
+
+Sem a chave, ou com chave errada, todas respondem `401 {"error":"unauthorized"}`; os erros têm a forma
+`{"error":"..."}`.
+
+```sh
+curl -H 'X-Api-Key: pk_catraca_local_7f3a9c2e' http://localhost:3481/api/partner/events
+curl -H 'X-Api-Key: pk_catraca_local_7f3a9c2e' -H 'Content-Type: application/json' \
+  -d '{"buyerEmail":"ana@exemplo.com","cardNumber":"4000000000000001"}' \
+  http://localhost:3481/api/partner/events/ID_DO_EVENTO/purchases
+curl -H 'X-Api-Key: pk_catraca_local_7f3a9c2e' http://localhost:3481/api/partner/tickets/ID_DO_INGRESSO
+```
+
 ## Cartões do gateway simulado
 
 O número tem 16 dígitos e o final define a resposta, entregue depois da compra (que nasce pendente).
