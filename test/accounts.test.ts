@@ -91,6 +91,22 @@ describe('cadastro, entrada e saída', () => {
     }
   });
 
+  test('byte nulo em campos de formulário é descartado, sem erro 500', async () => {
+    const onlyNull = await app.web().post('/cadastro', { ...dora, name: '\0' });
+    assert.equal(onlyNull.status, 422);
+    assert.ok(onlyNull.text.includes('Informe o nome'));
+
+    const client = app.web();
+    const created = await client.post('/cadastro', { ...dora, name: 'Do\0ra', email: 'dora\0@example.com' });
+    assert.equal(created.status, 303);
+    const { rows } = await query('SELECT name FROM users WHERE email = $1', [dora.email]);
+    assert.equal(rows[0].name, 'Dora');
+
+    const unknown = await app.web().post('/entrar', { email: 'ninguem\0@catraca.test', password: 'x' });
+    assert.equal(unknown.status, 401);
+    assert.ok(!unknown.text.includes('\0'));
+  });
+
   test('nome com marcação aparece escapado na página autenticada', async () => {
     const client = app.web();
     await client.post('/cadastro', { ...dora, name: '<script>alert(1)</script>' });
