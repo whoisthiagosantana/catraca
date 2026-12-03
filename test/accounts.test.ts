@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { describe, test } from 'node:test';
 import { query } from '../src/db.ts';
 import { SEED_USERS } from '../src/seed.ts';
@@ -7,6 +8,9 @@ import { useTestApp } from './helpers.ts';
 const app = useTestApp();
 
 const dora = { name: 'Dora Nova', email: 'dora@example.com', password: 'segredo1' };
+
+/** Texto que não comprime, como o que estoura o índice único do banco. */
+const randomText = (length: number) => randomBytes(length).toString('hex').slice(0, length);
 
 describe('cadastro, entrada e saída', () => {
   test('healthz responde 200 na web e na API; rotas desconhecidas dão 404', async () => {
@@ -77,6 +81,23 @@ describe('cadastro, entrada e saída', () => {
       assert.equal((await app.web().post('/cadastro', form)).status, 422, JSON.stringify(form));
     }
     assert.equal((await query('SELECT 1 FROM users')).rowCount, 3);
+  });
+
+  test('texto grande demais no cadastro é erro de validação, não 500', async () => {
+    const cases: [Record<string, string>, string][] = [
+      [{ email: `${randomText(8000)}@example.com` }, 'O e-mail pode ter no máximo 254 caracteres'],
+      [{ name: 'n'.repeat(201) }, 'O nome pode ter no máximo 200 caracteres'],
+      [{ password: 's'.repeat(201) }, 'A senha pode ter no máximo 200 caracteres'],
+    ];
+    for (const [override, message] of cases) {
+      const response = await app.web().post('/cadastro', { ...dora, ...override });
+      assert.equal(response.status, 422, message);
+      assert.ok(response.text.includes(message), message);
+    }
+    assert.equal((await query('SELECT 1 FROM users')).rowCount, 3);
+
+    const unknown = await app.web().post('/entrar', { email: `${randomText(8000)}@example.com`, password: 'x' });
+    assert.equal(unknown.status, 401);
   });
 
   test('senha errada e e-mail desconhecido recebem 401 sem sessão', async () => {
