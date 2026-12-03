@@ -1,0 +1,28 @@
+{
+  "name": "catraca",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "up": "docker compose up -d --build --wait",
+    "down": "docker compose down --remove-orphans",
+    "logs": "docker compose logs",
+    "gates": "node scripts/gates.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2"
+  }
+}
