@@ -15,8 +15,8 @@
       "nome": "Eventos do organizador",
       "wave": 2,
       "pasta": "docs/features/F02-eventos",
-      "status": "pendente",
-      "relatorio": null
+      "status": "concluida",
+      "relatorio": "docs/features/F02-eventos/avaliacoes/001-2026-12-03.md"
     },
     {
       "id": "F03",
