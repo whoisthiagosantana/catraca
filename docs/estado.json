@@ -1,0 +1,58 @@
+{
+  "projeto": "Catraca",
+  "atualizadoEm": "2026-12-03",
+  "features": [
+    {
+      "id": "F01",
+      "nome": "Fundação",
+      "wave": 1,
+      "pasta": "docs/features/F01-fundacao",
+      "status": "pendente",
+      "relatorio": null
+    },
+    {
+      "id": "F02",
+      "nome": "Eventos do organizador",
+      "wave": 2,
+      "pasta": "docs/features/F02-eventos",
+      "status": "pendente",
+      "relatorio": null
+    },
+    {
+      "id": "F03",
+      "nome": "Vendas e gateway",
+      "wave": 3,
+      "pasta": "docs/features/F03-vendas-gateway",
+      "status": "pendente",
+      "relatorio": null
+    },
+    {
+      "id": "F04",
+      "nome": "API de parceiros",
+      "wave": 4,
+      "pasta": "docs/features/F04-api-parceiros",
+      "status": "pendente",
+      "relatorio": null
+    },
+    {
+      "id": "F05",
+      "nome": "Check-in e painel",
+      "wave": 5,
+      "pasta": "docs/features/F05-checkin-painel",
+      "branch": "feat/f05-checkin-painel",
+      "pr": "__PR_F05__",
+      "status": "pendente",
+      "relatorio": null
+    },
+    {
+      "id": "F06",
+      "nome": "Cancelamento",
+      "wave": 5,
+      "pasta": "docs/features/F06-cancelamento",
+      "branch": "feat/f06-cancelamento",
+      "pr": "__PR_F06__",
+      "status": "pendente",
+      "relatorio": null
+    }
+  ]
+}
