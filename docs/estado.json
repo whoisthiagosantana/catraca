@@ -23,8 +23,8 @@
       "nome": "Vendas e gateway",
       "wave": 3,
       "pasta": "docs/features/F03-vendas-gateway",
-      "status": "pendente",
-      "relatorio": null
+      "status": "concluida",
+      "relatorio": "docs/features/F03-vendas-gateway/avaliacoes/001-2026-12-03.md"
     },
     {
       "id": "F04",
