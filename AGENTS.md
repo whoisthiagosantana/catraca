@@ -11,6 +11,7 @@ Porta de entrada dos agentes neste repositório.
 | Logs | `npm run logs` |
 
 Web: `http://localhost:3480` · API de parceiros: `http://localhost:3481`. Credenciais e chave no `README.md`.
+Os gates se serializam sozinhos entre worktrees: roda uma execução por vez na máquina e as demais esperam a vez.
 Cópia isolada (worktree): defina `COMPOSE_PROJECT_NAME`, `WEB_PORT`, `API_PORT` e `GATES_PROJECT`.
 No host só há Docker, Git e Node.js: não instale outro runtime; o PostgreSQL não publica porta.
 
