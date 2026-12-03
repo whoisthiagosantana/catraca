@@ -1,6 +1,7 @@
 import { createApiApp } from './api/app.ts';
 import { config } from './config.ts';
 import { pool } from './db.ts';
+import { startGatewayWorker } from './domain/gateway-worker.ts';
 import { close, listen } from './listen.ts';
 import { migrate } from './migrate.ts';
 import { seed } from './seed.ts';
@@ -16,9 +17,11 @@ const servers = [
   await listen(createApiApp(), config.apiPort),
 ];
 console.log(`Web na porta ${config.webPort}, API de parceiros na porta ${config.apiPort}`);
+const gateway = startGatewayWorker();
 
 async function shutdown(): Promise<void> {
   await Promise.all(servers.map(close));
+  await gateway.stop();
   await pool.end();
 }
 
