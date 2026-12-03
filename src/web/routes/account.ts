@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { clearSessionCookie, deleteSession, startSession } from '../../auth/sessions.ts';
 import { authenticate, createUser, normalizeEmail } from '../../auth/users.ts';
+import { isValidEmail } from '../../domain/email.ts';
 import { MAX_EMAIL, MAX_PASSWORD, MAX_TEXT } from '../../domain/limits.ts';
 import { field } from '../form.ts';
 import { html } from '../html.ts';
@@ -8,7 +9,6 @@ import type { Page } from '../layout.ts';
 import { sendPage } from '../respond.ts';
 
 const MIN_PASSWORD = 6;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function signUpPage(values: { name: string; email: string }, error?: string): Page {
   return {
@@ -43,7 +43,7 @@ function signUpError(name: string, email: string, password: string): string | nu
   if (name.length > MAX_TEXT) return `O nome pode ter no máximo ${MAX_TEXT} caracteres`;
   // Antes do padrão: texto enorme nem chega à expressão regular.
   if (email.length > MAX_EMAIL) return `O e-mail pode ter no máximo ${MAX_EMAIL} caracteres`;
-  if (!EMAIL_PATTERN.test(email)) return 'Informe um e-mail válido';
+  if (!isValidEmail(email)) return 'Informe um e-mail válido';
   if (password.length < MIN_PASSWORD) return `A senha precisa ter pelo menos ${MIN_PASSWORD} caracteres`;
   if (password.length > MAX_PASSWORD) return `A senha pode ter no máximo ${MAX_PASSWORD} caracteres`;
   return null;
