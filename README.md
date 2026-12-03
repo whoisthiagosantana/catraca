@@ -156,6 +156,9 @@ fez a integração.
 - Na F04, a primeira execução dos gates do implementador falhou na checagem de tipos, corrigida antes da entrega.
 - F02 a F06 foram aprovadas na primeira avaliação.
 - F05 e F06 foram implementadas ao mesmo tempo, em duas worktrees, e avaliadas cada uma na própria branch.
+- As duas branches, integradas numa branch local descartável, mergearam sem conflito de código, e o fluxo completo
+  do produto (clone limpo, esperas reais do gateway, várias rajadas) passou. Numa cópia sem o `FOR UPDATE`, o mesmo
+  fluxo reprovou: eventos de lotação 5 aceitaram até 12 vendas.
 
 **Limitações conhecidas** (observações de avaliadores, fora dos contratos): sessões não expiram; o tempo do login
 difere entre e-mail existente e inexistente; um rascunho cuja data venceu ainda pode ser publicado (a regra de data
