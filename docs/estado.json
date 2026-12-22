@@ -40,7 +40,7 @@
       "wave": 5,
       "pasta": "docs/features/F05-checkin-painel",
       "branch": "feat/f05-checkin-painel",
-      "pr": "__PR_F05__",
+      "pr": "https://github.com/whoisthiagosantana/catraca/pull/1",
       "status": "concluida",
       "relatorio": "docs/features/F05-checkin-painel/avaliacoes/001-2026-12-03.md"
     },
@@ -50,7 +50,7 @@
       "wave": 5,
       "pasta": "docs/features/F06-cancelamento",
       "branch": "feat/f06-cancelamento",
-      "pr": "__PR_F06__",
+      "pr": "https://github.com/whoisthiagosantana/catraca/pull/2",
       "status": "concluida",
       "relatorio": "docs/features/F06-cancelamento/avaliacoes/001-2026-12-03.md"
     }

@@ -90,8 +90,8 @@ alterado depois do commit). O estado aponta o relatório mais recente de cada um
 
 | Feature | Branch | PR |
 |---|---|---|
-| F05 Check-in e painel | `feat/f05-checkin-painel` | __PR_F05__ |
-| F06 Cancelamento | `feat/f06-cancelamento` | __PR_F06__ |
+| F05 Check-in e painel | `feat/f05-checkin-painel` | https://github.com/whoisthiagosantana/catraca/pull/1 |
+| F06 Cancelamento | `feat/f06-cancelamento` | https://github.com/whoisthiagosantana/catraca/pull/2 |
 
 ## Decisões
 
