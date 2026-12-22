@@ -51,8 +51,8 @@
       "pasta": "docs/features/F06-cancelamento",
       "branch": "feat/f06-cancelamento",
       "pr": "__PR_F06__",
-      "status": "pendente",
-      "relatorio": null
+      "status": "concluida",
+      "relatorio": "docs/features/F06-cancelamento/avaliacoes/001-2026-12-03.md"
     }
   ]
 }
