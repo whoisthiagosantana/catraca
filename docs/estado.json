@@ -41,8 +41,8 @@
       "pasta": "docs/features/F05-checkin-painel",
       "branch": "feat/f05-checkin-painel",
       "pr": "__PR_F05__",
-      "status": "pendente",
-      "relatorio": null
+      "status": "concluida",
+      "relatorio": "docs/features/F05-checkin-painel/avaliacoes/001-2026-12-03.md"
     },
     {
       "id": "F06",
